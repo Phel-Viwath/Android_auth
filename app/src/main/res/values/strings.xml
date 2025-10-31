@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Oauth</string>
+
+    <string name="default_web_client_id">1090690644469-mlbmaa84clfiu2svadcohnfaas4e8ttl.apps.googleusercontent.com</string>
+    <string name="github_client_id">Ov23liEqNTpVdmrNTzGL</string>
+
+    <!-- Remote Error Strings -->
+    <string name="error_remote_unauthorized">Authentication failed. Please log in again.</string>
+    <string name="error_remote_request_timeout">The connection timed out. Please check your internet and try again.</string>
+    <string name="error_remote_too_many_requests">You\'ve made too many requests. Please wait a moment and try again.</string>
+    <string name="error_remote_no_internet">No internet connection. Please check your network settings.</string>
+    <string name="error_remote_server">An error occurred on our server. Please try again later.</string>
+    <string name="error_remote_serialization">An unexpected error occurred while processing data.</string>
+    <string name="error_remote_forbidden">You do not have permission to perform this action.</string>
+    <string name="error_remote_unknown">An unknown error occurred. Please try again.</string>
+    <string name="error_remote_token_expired">Your session has expired. Please log in again.</string>
+    <string name="error_remote_not_found">Resource not found.</string>
+
+</resources>
