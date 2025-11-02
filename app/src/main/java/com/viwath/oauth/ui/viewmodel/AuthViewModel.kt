@@ -4,11 +4,13 @@ import androidx.activity.ComponentActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.viwath.oauth.common.ktor_result.AuthStatus
+import com.viwath.oauth.common.ktor_result.HandleDataError.handleFacebookSignInError
 import com.viwath.oauth.common.ktor_result.HandleDataError.handleGitHubSignInError
 import com.viwath.oauth.common.ktor_result.HandleDataError.handleGoogleSignInError
 import com.viwath.oauth.common.ktor_result.HandleDataError.handleRemoteError
 import com.viwath.oauth.common.ktor_result.Result
 import com.viwath.oauth.data.dto.AuthRequestDto
+import com.viwath.oauth.domain.manager.FacebookSignInManager
 import com.viwath.oauth.domain.manager.GitHubSignInManager
 import com.viwath.oauth.domain.manager.GoogleSignInManager
 import com.viwath.oauth.domain.use_case.auth_usecase.AuthUseCase
@@ -26,7 +28,8 @@ import javax.inject.Inject
 class AuthViewModel @Inject constructor(
     private val authUseCase: AuthUseCase,
     private val googleSignInManager: GoogleSignInManager,
-    private val gitHubSignInManager: GitHubSignInManager
+    private val gitHubSignInManager: GitHubSignInManager,
+    private val facebookSignInManager: FacebookSignInManager
 ): ViewModel(){
 
     private val _state = MutableStateFlow(AuthState())
@@ -51,8 +54,11 @@ class AuthViewModel @Inject constructor(
             
             is AuthEvent.Register -> register()
             is AuthEvent.Login -> login()
-            is AuthEvent.GoogleSignIn -> googleAuth(event.activityContext)
+
+            is AuthEvent.GoogleSignIn -> googleAuth(event.activity)
             is AuthEvent.GitHubSignIn -> githubAuth(event.activity)
+            is AuthEvent.FacebookSignIn -> facebookAuth(event.activity)
+
             is AuthEvent.Logout -> logout()
 
             is AuthEvent.DismissError -> {
@@ -145,12 +151,12 @@ class AuthViewModel @Inject constructor(
         }
     }
 
-    private fun googleAuth(activityContext: ComponentActivity){
+    private fun googleAuth(activity: ComponentActivity){
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
 
             // get google Id
-            when(val tokenResult = googleSignInManager.signIn(activityContext)){
+            when(val tokenResult = googleSignInManager.signIn(activity)){
                 is Result.Success -> {
                     val idToken = tokenResult.data
 
@@ -238,6 +244,47 @@ class AuthViewModel @Inject constructor(
             }
         }
     }
+
+    private fun facebookAuth(activity: ComponentActivity){
+        facebookSignInManager.signIn(activity){ result ->
+            viewModelScope.launch {
+                _state.update { it.copy(isLoading = true, error = null) }
+
+                when (result) {
+                    is Result.Success -> {
+                        val accessToken = result.data
+                        when (val authResult = authUseCase.facebookSignIn(accessToken)) {
+                            is Result.Success -> {
+                                _state.update {
+                                    it.copy(
+                                        isLoading = false,
+                                        isAuthenticated = true
+                                    )
+                                }
+                            }
+                            is Result.Error -> {
+                                _state.update {
+                                    it.copy(
+                                        isLoading = false,
+                                        error = authResult.error.handleRemoteError()
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    is Result.Error -> {
+                        _state.update {
+                            it.copy(
+                                isLoading = false,
+                                error = result.error.handleFacebookSignInError()
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+    }// facebook
 
     private fun logout() {
         viewModelScope.launch {

@@ -109,4 +109,7 @@ dependencies {
 
     // icon
     implementation(libs.androidx.compose.material.icons.extended)
+
+    // Facebook SDK
+    implementation(libs.facebook.login)
 }

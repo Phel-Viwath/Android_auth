@@ -8,8 +8,11 @@ sealed interface AuthEvent {
     data object TogglePasswordVisibility : AuthEvent
     data object Register : AuthEvent
     data object Login : AuthEvent
-    data class GoogleSignIn(val activityContext: ComponentActivity) : AuthEvent
+
+    data class GoogleSignIn(val activity: ComponentActivity) : AuthEvent
     data class GitHubSignIn(val activity: ComponentActivity): AuthEvent
+    data class FacebookSignIn(val activity: ComponentActivity): AuthEvent
+
     data object Logout : AuthEvent
     data object DismissError : AuthEvent
 }

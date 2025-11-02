@@ -43,14 +43,14 @@ class GitHubSignInManager @Inject constructor(
             val deviceCodeResponse = requestDeviceCode(context)
                 ?: return Result.Error(DataError.GitHubSignInError.UNKNOWN)
 
-            onCodeReceived(deviceCodeResponse.user_code, deviceCodeResponse.verification_uri)
+            onCodeReceived(deviceCodeResponse.userCode, deviceCodeResponse.verificationUri)
 
             // Step 2: Show user the verification URI and code
-            openBrowser(deviceCodeResponse.verification_uri)
+            openBrowser(deviceCodeResponse.verificationUri)
 
             // Step 3: Poll for access token
             val accessToken = pollForAccessToken(
-                deviceCodeResponse.device_code,
+                deviceCodeResponse.deviceCode,
                 deviceCodeResponse.interval
             )
 
@@ -120,25 +120,25 @@ class GitHubSignInManager @Inject constructor(
                 } else if (tokenResponse.error == "authorization_pending") {
                     Log.d("GitHubSignInManager", "⏳ Still waiting for authorization...")
                 } else if (tokenResponse.error != null) {
-                    Log.e("GitHubSignInManager", "❌ Error from GitHub: ${tokenResponse.error} - ${tokenResponse.errorDescription}")
+                    Log.e("GitHubSignInManager", "Error from GitHub: ${tokenResponse.error} - ${tokenResponse.errorDescription}")
                     return null
                 }
             } catch (e: Exception) {
-                Log.e("GitHubSignInManager", "❌ Polling error at attempt ${attempt + 1}", e)
+                Log.e("GitHubSignInManager", "Polling error at attempt ${attempt + 1}", e)
             }
         }
 
-        Log.e("GitHubSignInManager", "❌ Timeout: max attempts reached")
+        Log.e("GitHubSignInManager", "Timeout: max attempts reached")
         return null
     }
 }
 
 @Serializable
 data class DeviceCodeResponse(
-    val device_code: String,
-    val user_code: String,
-    val verification_uri: String,
-    val expires_in: Int,
+    @SerialName("device_code") val deviceCode: String,
+    @SerialName("user_code") val userCode: String,
+    @SerialName("verification_uri") val verificationUri: String,
+    @SerialName("expires_in") val expiresIn: Int,
     val interval: Int
 )
 

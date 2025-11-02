@@ -3,11 +3,13 @@ package com.viwath.oauth.di
 import android.content.Context
 import com.viwath.oauth.data.local.TokenPreferences
 import com.viwath.oauth.data.remote.repository.AuthRepositoryImpl
+import com.viwath.oauth.domain.manager.FacebookSignInManager
 import com.viwath.oauth.domain.manager.GitHubSignInManager
 import com.viwath.oauth.domain.manager.GoogleSignInManager
 import com.viwath.oauth.domain.repository.AuthRepository
 import com.viwath.oauth.domain.use_case.auth_usecase.AuthUseCase
 import com.viwath.oauth.domain.use_case.auth_usecase.CheckAuthStateUseCase
+import com.viwath.oauth.domain.use_case.auth_usecase.FacebookSignInUseCase
 import com.viwath.oauth.domain.use_case.auth_usecase.GitHubSignInUseCase
 import com.viwath.oauth.domain.use_case.auth_usecase.GoogleSignInUseCase
 import com.viwath.oauth.domain.use_case.auth_usecase.LoginUseCase
@@ -48,6 +50,7 @@ object AppModule {
             login = LoginUseCase(repository, tokenPreferences),
             googleSignIn = GoogleSignInUseCase(repository, tokenPreferences),
             githubSignIn = GitHubSignInUseCase(repository, tokenPreferences),
+            facebookSignIn = FacebookSignInUseCase(repository, tokenPreferences),
             logout = LogoutUseCase(tokenPreferences),
             checkAuthState = CheckAuthStateUseCase(repository, tokenPreferences)
         )
@@ -70,5 +73,12 @@ object AppModule {
             httpClient
         )
     }
+
+    @Provides
+    @Singleton
+    fun provideFacebookSignInManager(
+
+    ): FacebookSignInManager = FacebookSignInManager()
+
 
 }

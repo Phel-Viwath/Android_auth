@@ -59,8 +59,6 @@ object NetworkModule {
             }
             defaultRequest {
                 url(Constants.BASE_URL)
-                Log.d("HTTP_CLIENT", "Base URL: ${Constants.BASE_URL}")
-                Log.d("HTTP_CLIENT", "Full URL will be: ${url.buildString()}")
             }
             install(Auth){
                 bearer {
@@ -80,13 +78,19 @@ object NetworkModule {
                         try {
                             val response = client.post("/auth/refresh") {
                                 markAsRefreshTokenRequest()
-                                parameter("refresh_token", refreshToken)
+                                parameter("refreshToken", refreshToken)
                             }
 
+                            Log.d("RefreshToken","Refresh response: ${response.status}")
+
                             val newTokens = response.body<ApiResponse<AuthResponseDto>>().data
-                            val newAccessToken = newTokens?.accessToken ?: throw IllegalStateException("New access token is null")
+                            val newAccessToken = newTokens?.accessToken
+                                ?: throw IllegalStateException("New access token is null")
 
                             val newRefreshToken = newTokens.refreshToken
+
+                            Log.d("RefreshToken", "New Access Token: ${newAccessToken.take(10)}")
+                            Log.d("RefreshToken", "New Refresh Token: ${newRefreshToken.take(10)}")
 
                             tokenPreferences.saveToken(
                                 newTokens.toAuthResponse()

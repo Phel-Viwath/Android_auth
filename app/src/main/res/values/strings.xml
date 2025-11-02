@@ -3,6 +3,10 @@
 
     <string name="default_web_client_id">1090690644469-mlbmaa84clfiu2svadcohnfaas4e8ttl.apps.googleusercontent.com</string>
     <string name="github_client_id">Ov23liEqNTpVdmrNTzGL</string>
+    <!-- Facebook -->
+    <string name="facebook_app_id">1915451179016478</string>
+    <string name="facebook_client_token">c03378a5818a9774ffbf10dd6f72f048</string>
+    <string name="fb_login_protocol_scheme">fb1915451179016478</string>
 
     <!-- Remote Error Strings -->
     <string name="error_remote_unauthorized">Authentication failed. Please log in again.</string>

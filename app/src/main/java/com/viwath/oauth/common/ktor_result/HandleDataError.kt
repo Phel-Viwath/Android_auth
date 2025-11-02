@@ -33,6 +33,15 @@ object HandleDataError {
         }
     }
 
+    fun DataError.FacebookSignInError.handleFacebookSignInError(): String {
+        return when (this) {
+            DataError.FacebookSignInError.NO_EMAIL -> "No Facebook email found."
+            DataError.FacebookSignInError.CANCELLED -> "Sign-in cancelled."
+            DataError.FacebookSignInError.UNKNOWN -> "An unknown error occurred during Facebook sign-in."
+
+        }
+    }
+
 
     fun DataError.Local.handleLocalError(): String{
         return when (this) {

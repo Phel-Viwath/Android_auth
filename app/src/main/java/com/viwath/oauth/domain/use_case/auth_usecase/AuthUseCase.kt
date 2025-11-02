@@ -5,6 +5,7 @@ data class AuthUseCase(
     val login: LoginUseCase,
     val googleSignIn: GoogleSignInUseCase,
     val githubSignIn: GitHubSignInUseCase,
+    val facebookSignIn: FacebookSignInUseCase,
     val logout: LogoutUseCase,
     val checkAuthState: CheckAuthStateUseCase
 )

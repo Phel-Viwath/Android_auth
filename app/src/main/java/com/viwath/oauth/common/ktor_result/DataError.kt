@@ -30,4 +30,10 @@ sealed interface DataError : Error {
         TIMEOUT,
         UNKNOWN
     }
+
+    enum class FacebookSignInError : Error {
+        CANCELLED,
+        NO_EMAIL,
+        UNKNOWN
+    }
 }

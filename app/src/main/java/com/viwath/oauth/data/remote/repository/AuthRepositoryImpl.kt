@@ -6,6 +6,7 @@ import com.viwath.oauth.common.ktor_result.safeCall
 import com.viwath.oauth.data.dto.ApiResponse
 import com.viwath.oauth.data.dto.AuthRequestDto
 import com.viwath.oauth.data.dto.AuthResponseDto
+import com.viwath.oauth.data.dto.FacebookAuthRequestDto
 import com.viwath.oauth.data.dto.GitHubAuthRequestDto
 import com.viwath.oauth.data.dto.GoogleAuthRequestDto
 import com.viwath.oauth.domain.repository.AuthRepository
@@ -26,6 +27,17 @@ class AuthRepositoryImpl(
             httpClient.post("auth/google") {
                 contentType(ContentType.Application.Json)
                 setBody(googleAuthRequestDto)
+            }
+        }
+    }
+
+    override suspend fun facebookSignIn(
+        facebookAuthRequestDto: FacebookAuthRequestDto
+    ): Result<ApiResponse<AuthResponseDto>, DataError.Remote> {
+        return safeCall<ApiResponse<AuthResponseDto>> {
+            httpClient.post("auth/facebook") {
+                contentType(ContentType.Application.Json)
+                setBody(facebookAuthRequestDto)
             }
         }
     }
